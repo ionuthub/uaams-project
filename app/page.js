@@ -1,7 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
 import { watchAuth, getUserProfile, logout } from "../lib/auth";
-import { getUniversities } from "../lib/db";
 
 import PrototypeSwitcher from "../components/PrototypeSwitcher";
 import ToastNotification from "../components/ToastNotification";
@@ -26,7 +25,6 @@ export default function Home() {
   const [screen, setScreen] = useState("landing");
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
-  const [universities, setUniversities] = useState([]);
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [activeModal, setActiveModal] = useState(null);
 
@@ -38,10 +36,9 @@ export default function Home() {
   };
 
   useEffect(() => {
-    // Load initial universities list
-    getUniversities()
-      .then((unis) => setUniversities(unis))
-      .catch((e) => console.error(e));
+    // Public screens use the local catalogue in lib/course-catalog.mjs.
+    // Do not read Firestore /universities here: unauthenticated reads are
+    // denied by design and were flooding the console on the homepage.
 
     // Watch auth state
     try {
@@ -98,7 +95,6 @@ export default function Home() {
       {screen === "landing" && (
         <LandingScreen
           setScreen={setScreen}
-          universities={universities}
           onSelectCourse={(c) => setSelectedCourse(c)}
           user={user}
           onSignOut={handleSignOut}
@@ -108,7 +104,6 @@ export default function Home() {
       {screen === "universities" && (
         <UniversitiesScreen
           setScreen={setScreen}
-          universities={universities}
           user={user}
           onSignOut={handleSignOut}
         />
