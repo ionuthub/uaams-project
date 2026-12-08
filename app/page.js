@@ -83,7 +83,7 @@ export default function Home() {
   const isStaffPortalRoute = ["staff-overview", "admissions", "detail", "staff-documents", "staff-decisions", "admin"].includes(screen);
 
   return (
-    <main>
+    <main id="main-content" tabIndex={-1}>
       {/* 1. Prototype Nav Switcher & Toast Notifications */}
       <PrototypeSwitcher
         currentScreen={screen}

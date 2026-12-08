@@ -39,7 +39,7 @@ export default function PublicHeader({ setScreen, currentScreen, user, onSignOut
         className="brand"
         type="button"
         onClick={() => go(() => setScreen("landing"))}
-        aria-label="UAAMS home"
+        aria-label="UAAMS"
         style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}
       >
         <span className="brand-mark">U</span>

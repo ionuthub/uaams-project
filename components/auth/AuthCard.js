@@ -8,7 +8,7 @@ export default function AuthCard({ title, subtitle, children }) {
   return (
     <>
       <header className="sticky top-0 z-50 h-16 flex items-center justify-between bg-white/95 border-b border-border backdrop-blur-md px-[max(24px,calc((100vw-1200px)/2))]">
-        <a href="/" className="inline-flex items-center gap-2.5 no-underline" aria-label="UAAMS home">
+        <a href="/" className="inline-flex items-center gap-2.5 no-underline" aria-label="UAAMS">
           <span className="w-9 h-9 shrink-0 inline-grid place-items-center rounded-[50%_50%_46%_46%] text-white bg-navy-900 font-editorial text-[19px]" aria-hidden="true">U</span>
           <span className="text-navy-900 font-bold text-[17px] tracking-[0.08em]">UAAMS</span>
         </a>
