@@ -16,10 +16,13 @@
     "firebase": "^11.1.0",
     "firebase-admin": "^13.0.0",
     "lucide-react": "^1.25.0",
-    "next": "^15.1.0",
+    "next": "15.5.29",
     "react": "^19.0.0",
     "react-aria-components": "^1.19.0",
     "react-dom": "^19.0.0",
     "tailwindcss": "^4.3.3"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.5"
   }
 }
